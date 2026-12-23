@@ -1,67 +1,36 @@
-# Simon Memory Game with Arduino
+# Permainan ingatan Simon dengan Arduino
 
-Simon Memory Game with Arduino adalah proyek permainan memori berbasis Arduino Uno. Pada game ini, pemain harus mengingat dan menekan urutan tombol sesuai dengan LED yang menyala. Setiap LED memiliki bunyi berbeda dari buzzer, dan skor permainan ditampilkan menggunakan 7-segment display.
+Pemain mengulang urutan cahaya dan suara menggunakan empat tombol. Setiap LED memiliki nada berbeda sehingga pemain bisa mengingat urutan lewat warna maupun bunyi.
 
-Proyek ini dibuat menggunakan Wokwi Simulator sebagai media simulasi rangkaian dan pemrograman Arduino.
+## Rangkaian
 
-## Project Description
+Simulasi Wokwi ini menggunakan Arduino Uno, empat LED, empat tombol, buzzer atau pengeras suara, penampil tujuh segmen dua digit, dua IC register geser 74HC595, dan kabel penghubung. Kedua IC mengendalikan tampilan skor.
 
-This project is an Arduino-based Simon Memory Game using LEDs, push buttons, buzzer, 7-segment display, and 74HC595 shift registers. The game tests the player's memory by generating a random sequence of lights and sounds that must be repeated correctly.
+## Cara bermain
 
-## Components Used
+1. Arduino membuat urutan acak, lalu menyalakan LED satu per satu disertai nada.
+2. Tekan tombol sesuai urutan tadi.
+3. Jika urutannya benar, skor bertambah, nada kenaikan tingkat terdengar, dan Arduino menambahkan satu langkah baru.
+4. Jika salah, permainan berakhir dengan nada khusus dan skor kembali ke awal.
 
-Komponen yang digunakan pada proyek ini:
+## Konfigurasi pin
 
-- Arduino Uno
-- 4 LED
-- 4 Push Button
-- Buzzer / Speaker
-- 2 Digit 7-Segment Display
-- 2 IC 74HC595 Shift Register
-- Jumper Wires
-- Wokwi Simulator
-
-## How It Works
-
-Cara kerja proyek ini cukup sederhana:
-
-1. Arduino membuat urutan LED secara acak.
-2. LED akan menyala satu per satu dan buzzer akan mengeluarkan nada yang berbeda.
-3. Pemain harus menekan tombol sesuai dengan urutan LED yang menyala.
-4. Jika urutan tombol benar, skor akan bertambah.
-5. Setelah pemain berhasil menyelesaikan satu level, Arduino akan menambahkan urutan LED baru.
-6. Jika pemain salah menekan tombol, permainan akan berakhir.
-7. Saat game over, buzzer akan mengeluarkan suara khusus dan skor akan di-reset.
-
-## Main Features
-
-- Random LED sequence generation
-- Button input detection
-- Buzzer sound feedback
-- Score display using 7-segment display
-- 74HC595 shift register for display control
-- Game over sound effect
-- Level-up sound effect
-- Wokwi simulation support
-
-## Pin Configuration
-
-| Component | Arduino Pin |
+| Komponen | Pin Arduino |
 |---|---|
 | LED 1 | D9 |
 | LED 2 | D10 |
 | LED 3 | D11 |
 | LED 4 | D12 |
-| Button 1 | D2 |
-| Button 2 | D3 |
-| Button 3 | D4 |
-| Button 4 | D5 |
+| Tombol 1 | D2 |
+| Tombol 2 | D3 |
+| Tombol 3 | D4 |
+| Tombol 4 | D5 |
 | Buzzer | D8 |
 | 74HC595 Data Pin | A0 |
 | 74HC595 Latch Pin | A1 |
 | 74HC595 Clock Pin | A2 |
 
-## File Structure
+## Struktur berkas
 
 ```text
 Simon-Memory-Game-with-Arduino/
@@ -69,3 +38,4 @@ Simon-Memory-Game-with-Arduino/
 ├── pitches.h
 ├── diagram.json
 └── README.md
+```
