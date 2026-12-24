@@ -26,9 +26,13 @@ Simulasi Wokwi ini menggunakan Arduino Uno, empat LED, empat tombol, buzzer atau
 | Tombol 3 | D4 |
 | Tombol 4 | D5 |
 | Buzzer | D8 |
-| 74HC595 Data Pin | A0 |
-| 74HC595 Latch Pin | A1 |
-| 74HC595 Clock Pin | A2 |
+| Masukan data 74HC595 | A0 |
+| Pengunci data 74HC595 (latch) | A1 |
+| Pulsa penggeser 74HC595 (clock) | A2 |
+
+Pin data membawa nilai bit. Pulsa penggeser memindahkan bit ke dalam register. Setelah data siap, pulsa pengunci memperbarui keluaran yang mengendalikan tampilan skor.
+
+![Rangkaian permainan ingatan](sirkuit.png)
 
 ## Struktur berkas
 
